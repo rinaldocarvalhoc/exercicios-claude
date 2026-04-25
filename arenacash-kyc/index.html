@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ArenaCash — Protótipo KYC Feedback</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── Prototype shell ──────────────────────────────────── -->
+<div class="proto-shell">
+
+  <!-- Screen switcher (prototype nav, outside the phone) -->
+  <nav class="proto-nav" role="navigation" aria-label="Navegar entre telas">
+    <button class="proto-nav__btn proto-nav__btn--active" data-goto="1">1 · Aguardando</button>
+    <button class="proto-nav__btn" data-goto="2">2 · Rejeitado</button>
+    <button class="proto-nav__btn" data-goto="3">3 · Reenviar</button>
+  </nav>
+
+  <!-- ════════════════════════════════════════════════════
+       TELA 1 — Aguardando Aprovação
+       ════════════════════════════════════════════════════ -->
+  <div class="phone" id="screen-1">
+
+    <div class="status-bar">
+      <span class="status-bar__time" data-clock>9:41</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><rect x="0" y="3" width="3" height="9" rx="1" fill="currentColor" opacity="0.3"/><rect x="4.5" y="2" width="3" height="10" rx="1" fill="currentColor" opacity="0.5"/><rect x="9" y="0" width="3" height="12" rx="1" fill="currentColor" opacity="0.7"/><rect x="13.5" y="0" width="2.5" height="12" rx="1" fill="currentColor"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6C3 3 5 1.5 8 1.5C11 1.5 13 3 15 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3.5 8.5C5 6.5 6.5 5.5 8 5.5C9.5 5.5 11 6.5 12.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11" r="1.2" fill="currentColor"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" stroke-opacity="0.35"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><path d="M23 4.5V7.5C23.8 7.2 24.5 6.7 24.5 6C24.5 5.3 23.8 4.8 23 4.5Z" fill="currentColor" opacity="0.4"/></svg>
+      </div>
+    </div>
+
+    <div class="app-header">
+      <button class="btn-back" data-action="back" aria-label="Voltar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <span class="header-title">Verificação de identidade</span>
+      <div class="header-spacer"></div>
+    </div>
+
+    <div class="screen-body">
+
+      <div class="progress-steps">
+        <div class="step">
+          <div class="step__dot step__dot--done">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <span class="step__label step__label--done">Cadastro</span>
+        </div>
+        <div class="step-connector step-connector--done"></div>
+        <div class="step">
+          <div class="step__dot step__dot--done">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <span class="step__label step__label--done">Documentos</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+          <div class="step__dot step__dot--active">
+            <div class="step__dot--active-inner"></div>
+          </div>
+          <span class="step__label step__label--active">Em análise</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+          <div class="step__dot"></div>
+          <span class="step__label">Ativado</span>
+        </div>
+      </div>
+
+      <div class="status-hero">
+        <div class="status-hero__icon status-hero__icon--pending">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h1 class="status-hero__title">Seus documentos<br>estão em análise</h1>
+        <p class="status-hero__subtitle">Estamos verificando sua identidade. Você recebe um e-mail assim que a análise for concluída.</p>
+      </div>
+
+      <div class="sla-card">
+        <div class="sla-card__content">
+          <p class="sla-card__label">Prazo de aprovação</p>
+          <p class="sla-card__value">até 48h</p>
+          <p class="sla-card__sub">Enviado hoje às 9:12 · seg, 27 abr</p>
+        </div>
+        <div class="sla-card__icon">
+          <div class="progress-ring">
+            <svg viewBox="0 0 56 56" width="56" height="56">
+              <circle class="progress-ring__track" cx="28" cy="28" r="24"/>
+              <circle class="progress-ring__fill" cx="28" cy="28" r="24"/>
+            </svg>
+            <div class="progress-ring__label">65%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notif-banner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2870E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p class="notif-banner__text">Você receberá uma notificação em <strong>rinaldo@gmail.com</strong> e no app quando a análise for finalizada.</p>
+      </div>
+
+      <div>
+        <p class="section-heading">O que verificamos</p>
+        <div class="card card--secondary">
+          <div class="checklist">
+            <div class="check-item">
+              <div class="check-item__dot check-item__dot--done">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              </div>
+              <span class="check-item__text">Reconhecimento facial (selfie)</span>
+            </div>
+            <div class="check-item">
+              <div class="check-item__dot check-item__dot--done">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              </div>
+              <span class="check-item__text">Frente do documento (CNH)</span>
+            </div>
+            <div class="check-item">
+              <div class="check-item__dot check-item__dot--pending"></div>
+              <span class="check-item__text check-item__text--pending">Verificação de CPF na Receita Federal</span>
+            </div>
+            <div class="check-item">
+              <div class="check-item__dot check-item__dot--pending"></div>
+              <span class="check-item__text check-item__text--pending">Análise de conformidade (compliance)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="info-row">
+          <span class="info-row__label">Protocolo</span>
+          <span class="info-row__value">#KYC-482901</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row__label">Documento enviado</span>
+          <span class="info-row__value">CNH</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row__label">Tempo médio atual</span>
+          <span class="info-row__value">18h</span>
+        </div>
+      </div>
+
+      <button class="btn-secondary" data-action="notify-email">Fui notificado — verificar e-mail</button>
+      <button class="btn-tertiary" data-action="support" style="text-align:center">Preciso de ajuda</button>
+
+    </div>
+
+    <div class="pa-signature">
+      <span class="pa-signature__label">powered by</span>
+      <span class="pa-signature__logo">PRODUCT ARENA</span>
+    </div>
+
+    <div class="bottom-nav">
+      <div class="nav-item"><svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-item__label">Home</span></div>
+      <div class="nav-item"><svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="nav-item__label">Investir</span></div>
+      <div class="nav-item"><svg class="nav-item__icon nav-item__icon--active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span class="nav-item__label nav-item__label--active">Conta</span></div>
+      <div class="nav-item"><svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="nav-item__label">Perfil</span></div>
+    </div>
+
+  </div><!-- /screen-1 -->
+
+
+  <!-- ════════════════════════════════════════════════════
+       TELA 2 — Documento Rejeitado
+       ════════════════════════════════════════════════════ -->
+  <div class="phone" id="screen-2">
+
+    <div class="status-bar">
+      <span class="status-bar__time" data-clock>9:41</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><rect x="0" y="3" width="3" height="9" rx="1" fill="currentColor" opacity="0.3"/><rect x="4.5" y="2" width="3" height="10" rx="1" fill="currentColor" opacity="0.5"/><rect x="9" y="0" width="3" height="12" rx="1" fill="currentColor" opacity="0.7"/><rect x="13.5" y="0" width="2.5" height="12" rx="1" fill="currentColor"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6C3 3 5 1.5 8 1.5C11 1.5 13 3 15 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3.5 8.5C5 6.5 6.5 5.5 8 5.5C9.5 5.5 11 6.5 12.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11" r="1.2" fill="currentColor"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" stroke-opacity="0.35"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><path d="M23 4.5V7.5C23.8 7.2 24.5 6.7 24.5 6C24.5 5.3 23.8 4.8 23 4.5Z" fill="currentColor" opacity="0.4"/></svg>
+      </div>
+    </div>
+
+    <div class="app-header">
+      <button class="btn-back" data-action="back" aria-label="Voltar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <span class="header-title">Verificação de identidade</span>
+      <div class="header-spacer"></div>
+    </div>
+
+    <div class="screen-body">
+
+      <div class="progress-steps">
+        <div class="step">
+          <div class="step__dot step__dot--done">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <span class="step__label step__label--done">Cadastro</span>
+        </div>
+        <div class="step-connector step-connector--done"></div>
+        <div class="step">
+          <div class="step__dot step__dot--error">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#D93434" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </div>
+          <span class="step__label step__label--error">Documentos</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+          <div class="step__dot"></div>
+          <span class="step__label">Em análise</span>
+        </div>
+        <div class="step-connector"></div>
+        <div class="step">
+          <div class="step__dot"></div>
+          <span class="step__label">Ativado</span>
+        </div>
+      </div>
+
+      <div class="status-hero">
+        <div class="status-hero__icon status-hero__icon--error">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h1 class="status-hero__title">Documento não<br>foi aceito</h1>
+        <p class="status-hero__subtitle">A gente precisa que você reenvie. O motivo está explicado abaixo — é rápido de corrigir.</p>
+      </div>
+
+      <div>
+        <p class="section-heading">Por que foi recusado</p>
+        <div class="card card--error">
+          <div style="display:flex; align-items:flex-start; gap:12px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D93434" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div>
+              <p style="font-family:'Archivo',sans-serif;font-size:15px;font-weight:700;color:#141414;margin-bottom:6px;">Reflexo ou brilho no documento</p>
+              <p style="font-size:13px;color:#7A7A7A;line-height:1.5;">A foto da sua CNH tem reflexo de luz que encobre parte dos dados. O sistema não conseguiu ler as informações com segurança.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="section-heading">O que o sistema detectou</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="error-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>Reflexo sobre o número de CPF</span>
+          <span class="error-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>Data de nascimento ilegível</span>
+        </div>
+      </div>
+
+      <div class="card card--warning" style="display:flex;align-items:center;gap:12px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E08A1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <div>
+          <p style="font-size:13px;font-weight:600;color:#141414;">Você tem até <strong>5 dias</strong> para reenviar</p>
+          <p style="font-size:12px;color:#7A7A7A;margin-top:2px;">Prazo: quarta-feira, 30 de abril de 2026</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="info-row"><span class="info-row__label">Protocolo</span><span class="info-row__value">#KYC-482901</span></div>
+        <div class="info-row"><span class="info-row__label">Documento enviado</span><span class="info-row__value">CNH (frente)</span></div>
+        <div class="info-row"><span class="info-row__label">Tentativas restantes</span><span class="info-row__value" style="color:#1FA05B;">2 de 3</span></div>
+      </div>
+
+      <button class="btn-primary" data-action="goto-3">Reenviar documento</button>
+      <button class="btn-tertiary" data-action="support" style="text-align:center">Falar com o suporte</button>
+
+    </div>
+
+    <div class="pa-signature">
+      <span class="pa-signature__label">powered by</span>
+      <span class="pa-signature__logo">PRODUCT ARENA</span>
+    </div>
+
+    <div class="bottom-nav">
+      <div class="nav-item"><svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-item__label">Home</span></div>
+      <div class="nav-item"><svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="nav-item__label">Investir</span></div>
+      <div class="nav-item"><svg class="nav-item__icon nav-item__icon--active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span class="nav-item__label nav-item__label--active">Conta</span></div>
+      <div class="nav-item"><svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="nav-item__label">Perfil</span></div>
+    </div>
+
+  </div><!-- /screen-2 -->
+
+
+  <!-- ════════════════════════════════════════════════════
+       TELA 3 — Reenviar Documento
+       ════════════════════════════════════════════════════ -->
+  <div class="phone" id="screen-3">
+
+    <div class="status-bar">
+      <span class="status-bar__time" data-clock>9:41</span>
+      <div class="status-bar__icons">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><rect x="0" y="3" width="3" height="9" rx="1" fill="currentColor" opacity="0.3"/><rect x="4.5" y="2" width="3" height="10" rx="1" fill="currentColor" opacity="0.5"/><rect x="9" y="0" width="3" height="12" rx="1" fill="currentColor" opacity="0.7"/><rect x="13.5" y="0" width="2.5" height="12" rx="1" fill="currentColor"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 6C3 3 5 1.5 8 1.5C11 1.5 13 3 15 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M3.5 8.5C5 6.5 6.5 5.5 8 5.5C9.5 5.5 11 6.5 12.5 8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11" r="1.2" fill="currentColor"/></svg>
+        <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="currentColor" stroke-opacity="0.35"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><path d="M23 4.5V7.5C23.8 7.2 24.5 6.7 24.5 6C24.5 5.3 23.8 4.8 23 4.5Z" fill="currentColor" opacity="0.4"/></svg>
+      </div>
+    </div>
+
+    <div class="app-header">
+      <button class="btn-back" data-action="back" aria-label="Voltar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <span class="header-title">Reenviar documento</span>
+      <div class="header-spacer"></div>
+    </div>
+
+    <div class="screen-body">
+
+      <div>
+        <h2 class="page-title">Vamos tentar de<br>novo juntos</h2>
+        <p class="page-subtitle">Desta vez, siga as dicas abaixo para garantir que a foto seja aceita.</p>
+      </div>
+
+      <div class="card card--error" style="display:flex;align-items:flex-start;gap:10px;padding:14px 16px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D93434" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p style="font-size:13px;color:#7A7A7A;line-height:1.45;"><strong style="color:#141414;">Problema anterior:</strong> reflexo de luz encobria o CPF e a data de nascimento.</p>
+      </div>
+
+      <!-- Doc type selector -->
+      <div>
+        <p class="section-heading">Tipo de documento</p>
+        <div class="doc-type-group" id="doc-type-group">
+          <div class="doc-pill doc-pill--active" data-action="select-doc" data-doc="CNH">CNH</div>
+          <div class="doc-pill" data-action="select-doc" data-doc="RG">RG</div>
+          <div class="doc-pill" data-action="select-doc" data-doc="Passaporte">Passaporte</div>
+        </div>
+      </div>
+
+      <div>
+        <p class="section-heading">Como tirar a foto certa</p>
+        <div class="tip-list">
+          <div class="tip-item"><div class="tip-item__number">1</div><p class="tip-item__text"><strong>Ambiente com luz indireta.</strong> Evite janelas ou lâmpadas atrás do documento — elas causam reflexo.</p></div>
+          <div class="tip-item"><div class="tip-item__number">2</div><p class="tip-item__text"><strong>Documento plano sobre superfície escura.</strong> Isso cria contraste e ajuda o sistema a ler as bordas.</p></div>
+          <div class="tip-item"><div class="tip-item__number">3</div><p class="tip-item__text"><strong>Todos os cantos visíveis.</strong> Não corte as bordas — a foto precisa mostrar o documento inteiro.</p></div>
+          <div class="tip-item"><div class="tip-item__number">4</div><p class="tip-item__text"><strong>Documento sem proteção plástica.</strong> A capa de plástico cria reflexo. Retire antes de fotografar.</p></div>
+        </div>
+      </div>
+
+      <div>
+        <p class="section-heading">Exemplos</p>
+        <div class="photo-tips">
+          <div class="photo-tip photo-tip--bad"><div class="photo-tip__icon">🚫</div><span class="photo-tip__label">Reflexo de luz</span></div>
+          <div class="photo-tip photo-tip--bad"><div class="photo-tip__icon">🚫</div><span class="photo-tip__label">Foto torta ou cortada</span></div>
+          <div class="photo-tip photo-tip--good"><div class="photo-tip__icon">✅</div><span class="photo-tip__label">Luz indireta, sem reflexo</span></div>
+          <div class="photo-tip photo-tip--good"><div class="photo-tip__icon">✅</div><span class="photo-tip__label">Documento inteiro visível</span></div>
+        </div>
+      </div>
+
+      <!-- Upload area -->
+      <div>
+        <p class="section-heading">Frente do documento</p>
+        <div class="upload-area" id="upload-area" data-action="upload" role="button" tabindex="0" aria-label="Toque para fotografar ou carregar arquivo">
+          <svg class="upload-area__icon" id="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <p class="upload-area__title" id="upload-title">Toque para fotografar</p>
+          <p class="upload-area__hint" id="upload-hint">JPG ou PNG · Máximo 10 MB<br>Resolução mínima: 720px</p>
+        </div>
+        <!-- Validation error (hidden initially) -->
+        <p class="field-error" id="upload-error" style="display:none;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Você precisa adicionar a foto do documento antes de enviar.
+        </p>
+      </div>
+
+      <div class="card card--secondary" style="display:flex;align-items:flex-start;gap:10px;padding:14px 16px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2870E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p style="font-size:13px;color:#7A7A7A;line-height:1.45;">Após o envio, o prazo de análise é de <strong style="color:#141414;">até 24h</strong>. Você será notificado por e-mail e pelo app.</p>
+      </div>
+
+      <button class="btn-primary" data-action="submit">Enviar para análise</button>
+      <button class="btn-tertiary" data-action="defer" style="text-align:center">Prefiro tirar a foto depois</button>
+
+    </div>
+
+    <div class="pa-signature">
+      <span class="pa-signature__label">powered by</span>
+      <span class="pa-signature__logo">PRODUCT ARENA</span>
+    </div>
+
+    <div class="bottom-nav">
+      <div class="nav-item"><svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-item__label">Home</span></div>
+      <div class="nav-item"><svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="nav-item__label">Investir</span></div>
+      <div class="nav-item"><svg class="nav-item__icon nav-item__icon--active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span class="nav-item__label nav-item__label--active">Conta</span></div>
+      <div class="nav-item"><svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg><span class="nav-item__label">Perfil</span></div>
+    </div>
+
+  </div><!-- /screen-3 -->
+
+</div><!-- /proto-shell -->
+
+<!-- Hidden file input for upload simulation -->
+<input type="file" id="file-input" accept="image/*,.pdf" style="display:none" aria-hidden="true">
+
+<!-- Modal overlay (populated by JS) -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal" id="modal">
+    <button class="modal__close" id="modal-close" aria-label="Fechar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- Toast (populated by JS) -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

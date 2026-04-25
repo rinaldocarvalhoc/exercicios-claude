@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercícios Claude — Rinaldo Carvalho</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Inter:wght@400;500;600&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F2F2F2; color: #141414; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: #0A0A0A; padding: 24px 32px; display: flex; align-items: center; gap: 10px; }
+    .logo-symbol { font-family: 'Archivo', sans-serif; font-size: 22px; font-weight: 900; color: #FF494C; }
+    .logo-word   { font-family: 'Archivo', sans-serif; font-size: 16px; font-weight: 900; color: #fff; letter-spacing: -0.02em; }
+    .logo-sep    { color: #333; font-size: 16px; margin: 0 8px; }
+    .logo-sub    { font-size: 13px; color: #7A7A7A; font-weight: 500; }
+    main { max-width: 900px; margin: 0 auto; padding: 48px 24px; flex: 1; }
+    h1 { font-family: 'Archivo', sans-serif; font-size: 32px; font-weight: 900; margin-bottom: 8px; }
+    .subtitle { font-size: 15px; color: #7A7A7A; margin-bottom: 48px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .card { background: #fff; border: 1px solid #D1D1D1; border-radius: 16px; padding: 24px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 12px; transition: border-color 150ms ease, box-shadow 150ms ease; }
+    .card:hover { border-color: #FF494C; box-shadow: 0 8px 24px rgba(255,73,76,0.12); }
+    .card__tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #FF494C; background: #FFF3F3; border: 1px solid #FFCFCF; border-radius: 999px; padding: 3px 10px; width: fit-content; }
+    .card__title { font-family: 'Archivo', sans-serif; font-size: 17px; font-weight: 700; }
+    .card__desc { font-size: 13px; color: #7A7A7A; line-height: 1.55; }
+    .card__cta { font-size: 13px; font-weight: 600; color: #FF494C; margin-top: auto; }
+    footer { text-align: center; padding: 24px; font-size: 11px; color: #7A7A7A; border-top: 1px solid #D1D1D1; background: #fff; }
+    footer strong { color: #FF494C; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="logo-symbol">A</span>
+    <span class="logo-word">arenacash</span>
+    <span class="logo-sep">/</span>
+    <span class="logo-sub">Exercícios Claude</span>
+  </header>
+  <main>
+    <h1>Exercícios Claude</h1>
+    <p class="subtitle">Protótipos e artefatos gerados com Claude Code durante o treinamento Product Arena.</p>
+    <div class="grid">
+      <a class="card" href="arenacash-kyc/index.html">
+        <span class="card__tag">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          Protótipo · KYC
+        </span>
+        <p class="card__title">Reduzir Fricção no KYC</p>
+        <p class="card__desc">3 telas interativas: status de análise com SLA visível, rejeição com motivo específico e reenvio guiado de documento.</p>
+        <span class="card__cta">Abrir protótipo →</span>
+      </a>
+    </div>
+  </main>
+  <footer>Feito com <strong>Claude Code</strong> · Product Arena · 2026</footer>
+</body>
+</html>
